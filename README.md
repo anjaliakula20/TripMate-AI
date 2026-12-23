@@ -4,7 +4,10 @@ Intelligent multi-agent travel planning workspace that transforms natural-langua
 
 ## Live Demo
 
-- **Frontend URL:** [https://ais-pre-kzk5zbadjwfnkv626rclgy-1036285782391.asia-northeast1.run.app](https://ais-pre-kzk5zbadjwfnkv626rclgy-1036285782391.asia-northeast1.run.app)
+- **Development Preview (AI Studio sign-in required):** [https://ais-dev-kzk5zbadjwfnkv626rclgy-1036285782391.asia-northeast1.run.app](https://ais-dev-kzk5zbadjwfnkv626rclgy-1036285782391.asia-northeast1.run.app)
+- **Public URL (active after clicking Publish in AI Studio):** `https://ais-pre-kzk5zbadjwfnkv626rclgy-1036285782391.asia-northeast1.run.app`
+
+> **Note:** If the public URL returns HTTP 404, open AI Studio, click **Publish** to deploy the app live, and confirm the final published URL shown in the Publish panel.
 
 ## Features
 
