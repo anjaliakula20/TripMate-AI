@@ -1,0 +1,459 @@
+{
+  "threads": {
+    "tm_7dcf689f7e": {
+      "threadId": "tm_7dcf689f7e",
+      "title": "Boston (2d)",
+      "destination": "Boston",
+      "createdAt": "2026-12-23T09:43:15.392Z",
+      "updatedAt": "2026-12-23T09:44:45.274Z",
+      "request": {
+        "naturalPrompt": "Plan a quick 2-day weekend trip to Boston from New York for 1 traveler with a $900 budget focusing on historic walking trails and seafood."
+      },
+      "agents": [
+        {
+          "id": "parser",
+          "name": "Request Parser",
+          "role": "Extracts structured dates, budget, travelers, and constraints from natural language.",
+          "curriculumStack": "FastAPI · Pydantic · NLP",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:43:15.394Z",
+          "completedAt": "2026-12-23T09:43:20.982Z",
+          "durationMs": 5589,
+          "summary": "Boston · 2 days · 1 traveler(s) · $900 target"
+        },
+        {
+          "id": "flights",
+          "name": "Flight Research",
+          "role": "Searches realistic flight corridors, carriers, durations, and estimated fares.",
+          "curriculumStack": "AviationStack · Search Grounding",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:43:20.984Z",
+          "completedAt": "2026-12-23T09:44:30.641Z",
+          "durationMs": 69657,
+          "summary": "3 options retrieved · from $148 total"
+        },
+        {
+          "id": "hotels",
+          "name": "Hotel Research",
+          "role": "Evaluates neighborhoods and accommodation tiers matching trip style and budget.",
+          "curriculumStack": "Tavily · Search Grounding",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:43:20.984Z",
+          "completedAt": "2026-12-23T09:44:30.867Z",
+          "durationMs": 69883,
+          "summary": "3 properties evaluated · from $165/night"
+        },
+        {
+          "id": "itinerary",
+          "name": "Itinerary Planner",
+          "role": "Sequences realistic day-by-day activities with transit pacing and dining ideas.",
+          "curriculumStack": "LangGraph · Prompt Engineering",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:44:30.868Z",
+          "completedAt": "2026-12-23T09:44:36.924Z",
+          "durationMs": 6056,
+          "summary": "2 days sequenced · 10 activities planned"
+        },
+        {
+          "id": "budget",
+          "name": "Budget Estimator",
+          "role": "Balances flights, stays, dining, activities, transit, and contingency reserves.",
+          "curriculumStack": "LangChain · Expense Modeling",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:44:36.926Z",
+          "completedAt": "2026-12-23T09:44:39.717Z",
+          "durationMs": 2791,
+          "summary": "Estimated $725 (within $900 target)"
+        },
+        {
+          "id": "advisor",
+          "name": "Final Advisor",
+          "role": "Synthesizes recommended picks, practical tips, etiquette, and transparency notes.",
+          "curriculumStack": "Synthesis · AI Ethics & Governance",
+          "status": "completed",
+          "startedAt": "2026-12-23T09:44:39.719Z",
+          "completedAt": "2026-12-23T09:44:45.273Z",
+          "durationMs": 5554,
+          "summary": "Prepared final picks, travel tips, and verification notes."
+        }
+      ],
+      "messages": [
+        {
+          "id": "msg_fc14a4b7",
+          "role": "user",
+          "content": "Plan a quick 2-day weekend trip to Boston from New York for 1 traveler with a $900 budget focusing on historic walking trails and seafood.",
+          "timestamp": "2026-12-23T09:43:15.392Z"
+        },
+        {
+          "id": "msg_34a66d1c",
+          "role": "assistant",
+          "content": "Pairing JetBlue Airways (flt_1) with The Dagny Boston (htl_2) is the smartest way to maximize this solo 2-day Boston weekend on a $900 budget. At $148 round-trip, JetBlue gets you into Boston by 8:48 AM Saturday and gives you until 7:15 PM Sunday to explore, keeping flight costs low so you can splurge on local seafood. Staying at The Dagny Boston ($225/night) puts you directly on the Freedom Trail and within an easy walk of Faneuil Hall, the waterfront, and the North End—meaning you spend your limited time walking historic trails instead of commuting. Together, flights and hotel total $373, leaving over $500 in your budget for oysters, lobster rolls, transit, and museum admissions.",
+          "timestamp": "2026-12-23T09:44:45.274Z",
+          "checkpointId": "cp_5_19d70b"
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpointId": "cp_0_63e99c",
+          "stepNumber": 0,
+          "nodeName": "start",
+          "timestamp": "2026-12-23T09:43:15.392Z",
+          "note": "Validated request payload and initialized thread checkpoint."
+        },
+        {
+          "checkpointId": "cp_1_5a4de6",
+          "stepNumber": 1,
+          "nodeName": "parser",
+          "timestamp": "2026-12-23T09:43:20.983Z",
+          "note": "Normalized natural-language prompt into typed trip profile.",
+          "profileSummary": "A quick 2-day solo weekend trip from New York to Boston on a $900 budget, focused on exploring historic walking trails and enjoying local seafood."
+        },
+        {
+          "checkpointId": "cp_2_d55edc",
+          "stepNumber": 2,
+          "nodeName": "research_fan_in",
+          "timestamp": "2026-12-23T09:44:30.867Z",
+          "note": "Merged 3 flight options and 3 hotels into shared state.",
+          "flightCount": 3,
+          "hotelCount": 3
+        },
+        {
+          "checkpointId": "cp_3_feed21",
+          "stepNumber": 3,
+          "nodeName": "itinerary",
+          "timestamp": "2026-12-23T09:44:36.925Z",
+          "note": "Sequenced day-by-day activities and neighborhood clusters.",
+          "dayCount": 2
+        },
+        {
+          "checkpointId": "cp_4_09b470",
+          "stepNumber": 4,
+          "nodeName": "budget",
+          "timestamp": "2026-12-23T09:44:39.718Z",
+          "note": "Completed expense breakdown and savings recommendations.",
+          "estimatedTotalUsd": 725
+        },
+        {
+          "checkpointId": "cp_5_19d70b",
+          "stepNumber": 5,
+          "nodeName": "advisor",
+          "timestamp": "2026-12-23T09:44:45.273Z",
+          "note": "Finalized multi-agent travel plan and saved checkpoint.",
+          "estimatedTotalUsd": 725
+        }
+      ],
+      "status": "completed",
+      "plan": {
+        "profile": {
+          "origin": "New York (JFK)",
+          "destination": "Boston",
+          "country": "United States",
+          "startDate": "2027-02-06",
+          "endDate": "2027-02-07",
+          "days": 2,
+          "travelers": 1,
+          "budgetUsd": 900,
+          "travelStyle": "Weekend getaway / Cultural & Culinary",
+          "interests": [
+            "historic walking trails",
+            "seafood"
+          ],
+          "summary": "A quick 2-day solo weekend trip from New York to Boston on a $900 budget, focused on exploring historic walking trails and enjoying local seafood.",
+          "assumptions": [
+            "No specific dates were provided, so the upcoming weekend approximately 6 weeks from today (Saturday, 2027-02-06 to Sunday, 2027-02-07) was selected.",
+            "Origin was specified as New York without a specific airport or station; defaulted to New York (JFK) for standard routing."
+          ]
+        },
+        "flights": [
+          {
+            "id": "flt_1",
+            "airline": "JetBlue Airways",
+            "flightNumber": "B6 118",
+            "departureAirport": "JFK",
+            "arrivalAirport": "BOS",
+            "departureTime": "2027-02-06 07:30",
+            "arrivalTime": "2027-02-06 08:48",
+            "duration": "1h 18m",
+            "stops": "Nonstop",
+            "cabin": "Economy (Blue Basic)",
+            "pricePerTravelerUsd": 148,
+            "totalPriceUsd": 148,
+            "notes": "Best Value round-trip option (return B6 119 departing 2027-02-07 19:15). Prices are estimated planning benchmarks and should be verified before booking."
+          },
+          {
+            "id": "flt_2",
+            "airline": "Delta Air Lines",
+            "flightNumber": "DL 2610",
+            "departureAirport": "JFK",
+            "arrivalAirport": "BOS",
+            "departureTime": "2027-02-06 08:00",
+            "arrivalTime": "2027-02-06 09:12",
+            "duration": "1h 12m",
+            "stops": "Nonstop",
+            "cabin": "Main Cabin",
+            "pricePerTravelerUsd": 215,
+            "totalPriceUsd": 215,
+            "notes": "Fastest Direct round-trip option (return DL 2615 departing 2027-02-07 20:00). Includes standard seat selection and carry-on. Prices are estimated planning benchmarks and should be verified before booking."
+          },
+          {
+            "id": "flt_3",
+            "airline": "American Airlines",
+            "flightNumber": "AA 4521",
+            "departureAirport": "JFK",
+            "arrivalAirport": "BOS",
+            "departureTime": "2027-02-06 09:15",
+            "arrivalTime": "2027-02-06 10:33",
+            "duration": "1h 18m",
+            "stops": "Nonstop",
+            "cabin": "Main Cabin Flexible",
+            "pricePerTravelerUsd": 295,
+            "totalPriceUsd": 295,
+            "notes": "Comfort / Flexible round-trip option (return AA 4528 departing 2027-02-07 18:30) with free changes and priority boarding. Prices are estimated planning benchmarks and should be verified before booking."
+          }
+        ],
+        "hotels": [
+          {
+            "id": "htl_1",
+            "name": "The Revolution Hotel",
+            "neighborhood": "South End",
+            "tier": "Value Boutique",
+            "rating": 4.4,
+            "nightlyRateUsd": 165,
+            "totalStayUsd": 165,
+            "highlights": [
+              "Budget-friendly bath-down-the-hall or private room options",
+              "Walkable to Back Bay and Copley Square",
+              "On-site coffee shop and fitness center"
+            ],
+            "rationale": "Ideal for a solo traveler on a $900 budget, leaving plenty of room for flights and Boston seafood dining while staying in a stylish, centrally located neighborhood."
+          },
+          {
+            "id": "htl_2",
+            "name": "The Dagny Boston",
+            "neighborhood": "Downtown / Financial District",
+            "tier": "Balanced Core Pick",
+            "rating": 4.5,
+            "nightlyRateUsd": 225,
+            "totalStayUsd": 225,
+            "highlights": [
+              "Prime location directly on the Freedom Trail",
+              "Short walk to Faneuil Hall and the North End",
+              "Historic Art Deco architecture with modern rooms"
+            ],
+            "rationale": "Places you right in the heart of Boston's historic walking trails and just minutes from top seafood spots near the waterfront and North End."
+          },
+          {
+            "id": "htl_3",
+            "name": "The Whitney Hotel Boston",
+            "neighborhood": "Beacon Hill",
+            "tier": "Elevated Stay",
+            "rating": 4.7,
+            "nightlyRateUsd": 310,
+            "totalStayUsd": 310,
+            "highlights": [
+              "Charming cobblestone neighborhood steps from Charles Street",
+              "Easy access to Boston Common and the Public Garden",
+              "Boutique luxury with personalized service"
+            ],
+            "rationale": "Offers a classic, upscale Boston weekend experience in one of the city's most picturesque historic districts while still fitting within a $900 total budget for a single night."
+          }
+        ],
+        "itinerary": [
+          {
+            "dayNumber": 1,
+            "dateLabel": "Saturday, February 6, 2027",
+            "theme": "The Freedom Trail & Historic North End",
+            "summary": "Arrive in Boston and dive straight into American Revolutionary history along the Freedom Trail, culminating in an iconic seafood feast in the North End.",
+            "dailyBudgetUsd": 145,
+            "activities": [
+              {
+                "time": "10:00 AM",
+                "title": "Airport Transfer & Hotel Drop-off",
+                "neighborhood": "Downtown / South End",
+                "category": "transit",
+                "duration": "45 min",
+                "estimatedCostUsd": 25,
+                "description": "Travel from Boston Logan International Airport (BOS) via the Silver Line SL1 or a quick rideshare to drop off your bags at your hotel.",
+                "tip": "The Silver Line SL1 is free from the airport terminals to South Station."
+              },
+              {
+                "time": "11:15 AM",
+                "title": "Boston Common & Freedom Trail Kickoff",
+                "neighborhood": "Downtown",
+                "category": "sightseeing",
+                "duration": "2 hours",
+                "estimatedCostUsd": 0,
+                "description": "Follow the iconic 2.5-mile red brick Freedom Trail starting at Boston Common, passing the Massachusetts State House, Granary Burying Ground, and Old South Meeting House.",
+                "tip": "Bundle up warmly for February weather and stop at the Boston Common Visitor Center for a free trail map."
+              },
+              {
+                "time": "1:30 PM",
+                "title": "Lunch at Quincy Market & Faneuil Hall",
+                "neighborhood": "Faneuil Hall",
+                "category": "dining",
+                "duration": "1 hour",
+                "estimatedCostUsd": 28,
+                "description": "Warm up indoors with a classic New England clam chowder in a sourdough bread bowl and a lobster roll from the historic food hall.",
+                "tip": "Walk to the second floor for quieter seating overlooking the rotunda."
+              },
+              {
+                "time": "3:00 PM",
+                "title": "Paul Revere House & Old North Church",
+                "neighborhood": "North End",
+                "category": "culture",
+                "duration": "1 hour 45 min",
+                "estimatedCostUsd": 12,
+                "description": "Continue the Freedom Trail into the North End to tour the oldest remaining structure in downtown Boston and the church famous for its 'One if by land, two if by sea' signal.",
+                "tip": "Admission to Paul Revere House is affordable and includes self-guided historical context."
+              },
+              {
+                "time": "6:30 PM",
+                "title": "Oyster & Seafood Dinner at Neptune Oyster",
+                "neighborhood": "North End",
+                "category": "dining",
+                "duration": "1 hour 30 min",
+                "estimatedCostUsd": 80,
+                "description": "Treat yourself to a legendary solo dining experience at the raw bar with local Massachusetts oysters and a hot buttered lobster roll.",
+                "tip": "Since Neptune Oyster does not take reservations, put your name on the list early and grab a cannoli from Mike's Pastry while you wait."
+              }
+            ]
+          },
+          {
+            "dayNumber": 2,
+            "dateLabel": "Sunday, February 7, 2027",
+            "theme": "Beacon Hill Charm, Back Bay & Waterfront Seafood",
+            "summary": "Explore Boston's most picturesque cobblestone streets, walk the Commonwealth Avenue Mall, and enjoy a farewell waterfront seafood lunch before heading to the airport.",
+            "dailyBudgetUsd": 115,
+            "activities": [
+              {
+                "time": "9:30 AM",
+                "title": "Black Heritage Trail & Acorn Street",
+                "neighborhood": "Beacon Hill",
+                "category": "sightseeing",
+                "duration": "1 hour 30 min",
+                "estimatedCostUsd": 0,
+                "description": "Stroll through Beacon Hill's gas-lit streets, photograph the famously picturesque cobblestone Acorn Street, and trace the historic Black Heritage Trail.",
+                "tip": "Morning light on Acorn Street is ideal for photos before midday foot traffic arrives."
+              },
+              {
+                "time": "11:15 AM",
+                "title": "Boston Public Garden & Commonwealth Ave Mall",
+                "neighborhood": "Back Bay",
+                "category": "leisure",
+                "duration": "1 hour",
+                "estimatedCostUsd": 0,
+                "description": "Walk through America's first public botanical garden and down the tree-lined Commonwealth Avenue Mall to admire the Victorian brownstone architecture.",
+                "tip": "Stop into a cozy café on Newbury Street for a warm espresso along the way."
+              },
+              {
+                "time": "12:30 PM",
+                "title": "Farewell Seafood Lunch at Row 34",
+                "neighborhood": "Seaport / Fort Point",
+                "category": "dining",
+                "duration": "1 hour 30 min",
+                "estimatedCostUsd": 65,
+                "description": "Head to Fort Point for a vibrant raw bar lunch featuring fried oysters, grilled fish tacos, or a local craft beer flight.",
+                "tip": "Counter seating is great for solo travelers and gives you a front-row view of the shuckers."
+              },
+              {
+                "time": "2:15 PM",
+                "title": "Boston Harborwalk & Tea Party Ships Exterior",
+                "neighborhood": "Seaport / Waterfront",
+                "category": "culture",
+                "duration": "1 hour",
+                "estimatedCostUsd": 0,
+                "description": "Take a crisp winter walk along the Harborwalk past the Boston Tea Party Ships & Museum and take in the views of Boston Harbor.",
+                "tip": "Fort Point Channel offers a scenic photo backdrop of the downtown skyline."
+              },
+              {
+                "time": "4:00 PM",
+                "title": "Transit to Logan International Airport",
+                "neighborhood": "Seaport to East Boston",
+                "category": "transit",
+                "duration": "45 min",
+                "estimatedCostUsd": 50,
+                "description": "Collect your luggage and take a rideshare or the Silver Line SL1 directly to BOS for your evening return flight to New York (JFK).",
+                "tip": "Allow extra buffer time on Sunday afternoons for Ted Williams Tunnel traffic."
+              }
+            ]
+          }
+        ],
+        "budget": {
+          "totalEstimatedUsd": 725,
+          "userBudgetUsd": 900,
+          "varianceUsd": 175,
+          "perTravelerUsd": 725,
+          "perDayUsd": 363,
+          "withinBudget": true,
+          "lineItems": [
+            {
+              "category": "Flights",
+              "amountUsd": 148,
+              "sharePercent": 20,
+              "notes": "Round-trip flight via JetBlue Airways (flt_1), selected as the best-value option."
+            },
+            {
+              "category": "Accommodation",
+              "amountUsd": 225,
+              "sharePercent": 31,
+              "notes": "Stay at The Dagny Boston (htl_2), selected as the best-value balanced option."
+            },
+            {
+              "category": "Dining",
+              "amountUsd": 120,
+              "sharePercent": 17,
+              "notes": "Estimated meals and snacks across 2 days based on itinerary daily budgets ($260 total)."
+            },
+            {
+              "category": "Activities",
+              "amountUsd": 100,
+              "sharePercent": 14,
+              "notes": "Admissions, tours, and attractions included in the 2-day itinerary."
+            },
+            {
+              "category": "Local Transit",
+              "amountUsd": 40,
+              "sharePercent": 6,
+              "notes": "Public transit, airport transfers, and short rideshare trips."
+            },
+            {
+              "category": "Contingency",
+              "amountUsd": 92,
+              "sharePercent": 13,
+              "notes": "Buffer (~14.5% of core expenses) for tips, taxes, and unexpected costs."
+            }
+          ],
+          "savingsSuggestions": [
+            "Switch accommodation from The Dagny Boston ($225) to The Revolution Hotel ($165) to save $60.",
+            "Use a Boston MBTA CharlieCard/LinkPass for local transit instead of rideshares to reduce the $40 transit estimate.",
+            "Take advantage of free or low-cost walking trails like the Freedom Trail and pack reusable water bottles to trim dining and activity costs."
+          ]
+        },
+        "recommendation": {
+          "executiveSummary": "Pairing JetBlue Airways (flt_1) with The Dagny Boston (htl_2) is the smartest way to maximize this solo 2-day Boston weekend on a $900 budget. At $148 round-trip, JetBlue gets you into Boston by 8:48 AM Saturday and gives you until 7:15 PM Sunday to explore, keeping flight costs low so you can splurge on local seafood. Staying at The Dagny Boston ($225/night) puts you directly on the Freedom Trail and within an easy walk of Faneuil Hall, the waterfront, and the North End—meaning you spend your limited time walking historic trails instead of commuting. Together, flights and hotel total $373, leaving over $500 in your budget for oysters, lobster rolls, transit, and museum admissions.",
+          "recommendedFlightId": "flt_1",
+          "recommendedHotelId": "htl_2",
+          "bestFor": "Solo weekend travelers focused on historic walking trails, waterfront seafood, and maximizing time in downtown Boston without overspending on transit.",
+          "practicalTips": [
+            "Take the free Silver Line SL1 bus from Logan Airport directly into the Seaport/South Station area, then walk about 10 minutes to The Dagny Boston.",
+            "Pack only a personal item if booking JetBlue Blue Basic (flt_1) to avoid extra bag fees; for a 1-night winter trip, a structured backpack usually suffices.",
+            "Make dinner reservations for Saturday night seafood spots in the North End or Seaport in advance, as popular counters and bistros fill up quickly on weekends.",
+            "Use the red-brick Freedom Trail starting from Boston Common right after dropping your bag so you can catch morning light and lighter crowds."
+          ],
+          "packingReminders": [
+            "Warm, windproof winter coat, scarf, hat, and gloves—Boston waterfront winds in February feel much colder than the forecast.",
+            "Comfortable, insulated walking shoes with good traction for brick sidewalks and potential slush or ice.",
+            "A portable phone charger, as cold weather drains batteries faster when using maps along the Freedom Trail."
+          ],
+          "etiquetteAndSafety": [
+            "Standard U.S. tipping etiquette applies: 18–20% for sit-down seafood restaurants and $1–2 per drink at bars.",
+            "Winter sidewalks along the Freedom Trail and in the North End can be uneven and slick; watch your footing, especially on historic cobblestones.",
+            "Downtown and the North End are well-lit and generally safe for solo travelers, though standard urban awareness is wise after dark."
+          ],
+          "aiEthicsNote": "All flight fares, schedules, hotel rates, and venue details provided in this plan are AI-estimated planning guidance based on typical benchmarks and are not live reservations. Please verify current prices, baggage policies, weather advisories, and restaurant hours directly with airlines, hotels, and local venues before booking."
+        },
+        "sources": []
+      }
+    }
+  }
+}
